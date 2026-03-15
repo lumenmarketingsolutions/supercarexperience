@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lamborghini Huracán STO — Supercar Experience | Boise</title>
+  <meta name="description" content="Drive a Lamborghini Huracán STO in Boise, Idaho. 640HP, V10, track-bred supercar available for rent.">
+  <meta property="og:title" content="Drive a Lamborghini Huracán STO in Boise">
+  <meta property="og:description" content="640HP. V10. Track-bred. Available now in Boise, Idaho.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    :root {
+      --black: #0a0a0a;
+      --card: #111111;
+      --border: #1e1e1e;
+      --gold: #c9a84c;
+      --gold-dim: rgba(201,168,76,0.15);
+      --white: #f5f5f5;
+      --gray: #888;
+      --gray-dim: #555;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--black);
+      color: var(--white);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── Utility ── */
+    .container { max-width: 600px; margin: 0 auto; padding: 0 24px; }
+
+    /* ── Hero ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-bottom: 60px;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(10,10,10,0) 0%, rgba(10,10,10,0.6) 50%, rgba(10,10,10,0.95) 80%, var(--black) 100%),
+        url('https://images.unsplash.com/photo-1621135802920-133df287f89c?w=1200&q=80') center/cover no-repeat;
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold-dim);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 8vw, 56px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -1.5px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 .gold { color: var(--gold); }
+
+    .hero-sub {
+      font-size: 16px;
+      color: var(--gray);
+      line-height: 1.5;
+      margin-bottom: 32px;
+      max-width: 420px;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--gold);
+      color: var(--black);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 16px 32px;
+      border-radius: 8px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .hero-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(201,168,76,0.3);
+    }
+
+    .hero-cta svg { width: 16px; height: 16px; }
+
+    /* ── Specs strip ── */
+    .specs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin: -20px 24px 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .spec {
+      background: var(--card);
+      padding: 20px 12px;
+      text-align: center;
+    }
+
+    .spec-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .spec-label {
+      font-size: 10px;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 6px;
+    }
+
+    /* ── Section ── */
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .section h2 {
+      font-size: clamp(24px, 5vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 20px;
+    }
+
+    .section p.desc {
+      font-size: 15px;
+      color: var(--gray);
+      line-height: 1.6;
+      margin-bottom: 32px;
+    }
+
+    /* ── Feature cards ── */
+    .features {
+      display: grid;
+      gap: 12px;
+    }
+
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .feature-icon {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      background: var(--gold-dim);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+    }
+
+    .feature-icon svg { width: 20px; height: 20px; }
+
+    .feature-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .feature-card p {
+      font-size: 13px;
+      color: var(--gray);
+      line-height: 1.5;
+    }
+
+    /* ── Social proof ── */
+    .testimonial {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 24px;
+      margin-bottom: 12px;
+    }
+
+    .testimonial blockquote {
+      font-size: 15px;
+      color: var(--white);
+      line-height: 1.6;
+      font-style: italic;
+      margin-bottom: 16px;
+    }
+
+    .testimonial-author {
+      font-size: 13px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .stars {
+      color: var(--gold);
+      font-size: 14px;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    /* ── CTA sections ── */
+    .cta-strip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 28px;
+      text-align: center;
+    }
+
+    .cta-strip h3 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .cta-strip p {
+      font-size: 14px;
+      color: var(--gray);
+      margin-bottom: 24px;
+    }
+
+    .cta-strip .hero-cta {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .urgency {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--gray-dim);
+    }
+
+    .urgency-dot {
+      width: 6px; height: 6px;
+      background: #ef4444;
+      border-radius: 50%;
+      animation: urgPulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes urgPulse {
+      0%,100% { opacity:0.5; }
+      50% { opacity:1; }
+    }
+
+    /* ── Interactive funnel / quiz ── */
+    .funnel-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: var(--black);
+      flex-direction: column;
+    }
+
+    .funnel-overlay.active { display: flex; }
+
+    .funnel-header {
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .funnel-close {
+      background: none;
+      border: none;
+      color: var(--gray);
+      font-size: 24px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .funnel-progress {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .funnel-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--border);
+      transition: background 0.3s;
+    }
+
+    .funnel-dot.active { background: var(--gold); }
+    .funnel-dot.done { background: var(--gold); opacity: 0.5; }
+
+    .funnel-body {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow-y: auto;
+    }
+
+    .funnel-step {
+      display: none;
+      width: 100%;
+      max-width: 440px;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .funnel-step.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity:0; transform:translateY(12px); }
+      to { opacity:1; transform:translateY(0); }
+    }
+
+    .funnel-step h2 {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .funnel-step p.funnel-sub {
+      font-size: 14px;
+      color: var(--gray);
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+
+    .funnel-options { display: grid; gap: 10px; }
+
+    .funnel-opt {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .funnel-opt:hover { border-color: #333; }
+    .funnel-opt.selected { border-color: var(--gold); background: var(--gold-dim); }
+
+    .funnel-opt-icon {
+      font-size: 24px;
+      width: 40px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .funnel-opt-text h4 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .funnel-opt-text p {
+      font-size: 12px;
+      color: var(--gray);
+    }
+
+    .funnel-next {
+      margin-top: 24px;
+      width: 100%;
+      padding: 16px;
+      background: var(--gold);
+      color: var(--black);
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .funnel-next:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    /* Opt-in form */
+    .optin-form { display: grid; gap: 12px; }
+
+    .optin-field {
+      padding: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--white);
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      width: 100%;
+    }
+
+    .optin-field:focus { border-color: var(--gold); }
+    .optin-field::placeholder { color: var(--gray-dim); }
+
+    /* Success screen */
+    .success-icon {
+      width: 64px; height: 64px;
+      background: var(--gold-dim);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      color: var(--gold);
+      font-size: 28px;
+    }
+
+    .funnel-step.success-step { text-align: center; }
+    .funnel-step.success-step h2 { font-size: 28px; }
+
+    /* ── Footer ── */
+    .footer {
+      padding: 32px 0;
+      text-align: center;
+      font-size: 12px;
+      color: var(--gray-dim);
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Mobile ── */
+    @media (max-width: 600px) {
+      .specs { grid-template-columns: repeat(2, 1fr); margin: -20px 16px 0; }
+      .container { padding: 0 16px; }
+      .hero { padding-bottom: 48px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content container">
+      <div class="hero-badge">Boise, Idaho</div>
+      <h1>Drive the<br>Huracán <span class="gold">STO.</span></h1>
+      <p class="hero-sub">640 horsepower. Naturally aspirated V10. Track-bred, street-legal. One of the most exclusive Lamborghinis ever built — available to drive in Boise.</p>
+      <button class="hero-cta" onclick="openFunnel()">
+        Reserve Your Experience
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ═══════════════ SPECS ═══════════════ -->
+  <div class="specs container">
+    <div class="spec"><p class="spec-val">640</p><p class="spec-label">Horsepower</p></div>
+    <div class="spec"><p class="spec-val">V10</p><p class="spec-label">Engine</p></div>
+    <div class="spec"><p class="spec-val">2.9s</p><p class="spec-label">0-60 mph</p></div>
+    <div class="spec"><p class="spec-val">202</p><p class="spec-label">Top MPH</p></div>
+  </div>
+
+  <!-- ═══════════════ WHAT YOU GET ═══════════════ -->
+  <section class="section">
+    <div class="container">
+      <p class="section-label">The Experience</p>
+      <h2>This isn't a rental.<br>It's a statement.</h2>
+      <p class="desc">The Huracán STO was built for the track and tuned for the street. Rear-wheel drive, a naturally aspirated V10 screaming to 8,500 RPM, and aerodynamics pulled straight from Lamborghini's Super Trofeo race program. This is as close to a race car as a street-legal Lamborghini gets.</p>
+
+      <div class="features">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <div>
+            <h3>Track-Bred Performance</h3>
+            <p>Rear-wheel drive, 640HP V10, race-derived aero. The STO is Lamborghini's most driver-focused supercar.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <div>
+            <h3>Flexible Rental Periods</h3>
+            <p>4-hour, full-day, or multi-day. You set the schedule, we deliver the car.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div>
+            <h3>White-Glove Service</h3>
+            <p>Personal delivery. Full walkthrough. Insurance included. We handle everything so you just drive.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          </div>
+          <div>
+            <h3>Content-Ready</h3>
+            <p>Golden hour shoots, date nights, celebrations. The STO photographs like nothing else on the road.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ CTA 1 ═══════════════ -->
+  <section style="padding: 0 0 72px;">
+    <div class="container">
+      <div class="cta-strip">
+        <h3>Ready to experience it?</h3>
+        <p>Answer a few quick questions and we'll build your custom experience.</p>
+        <button class="hero-cta" onclick="openFunnel()">
+          Build My Experience
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <div class="urgency">
+          <span class="urgency-dot"></span>
+          Limited availability — weekends book fast
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ SOCIAL PROOF ═══════════════ -->
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <p class="section-label">What People Are Saying</p>
+      <h2>100+ five-star experiences.</h2>
+
+      <div class="testimonial">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <blockquote>"I've driven supercars in Vegas and LA. Supercar Experience elevated the game tenfold. The STO was immaculate and the service was unreal."</blockquote>
+        <p class="testimonial-author">— Marcus T., Boise</p>
+      </div>
+
+      <div class="testimonial">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <blockquote>"Booked the STO for my wife's birthday. They delivered it to our hotel, walked us through everything, and the car was spotless. Best gift I've ever given."</blockquote>
+        <p class="testimonial-author">— Jake R., Meridian</p>
+      </div>
+
+      <div class="testimonial">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <blockquote>"The sound alone is worth it. 8,500 RPM in that V10 is something you feel in your chest. Absolutely booking again."</blockquote>
+        <p class="testimonial-author">— David L., Eagle</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ CTA 2 ═══════════════ -->
+  <section style="padding: 0 0 72px;">
+    <div class="container">
+      <div class="cta-strip">
+        <h3>Don't just look at it.</h3>
+        <p>The Huracán STO is sitting in Boise right now. Your move.</p>
+        <button class="hero-cta" onclick="openFunnel()">
+          Check Availability
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer class="footer">
+    <div class="container">
+      Supercar Experience &mdash; Boise, Idaho<br>
+      <a href="https://supercarexp.vip" style="color:var(--gold);text-decoration:none;font-weight:500;">supercarexp.vip</a>
+    </div>
+  </footer>
+
+  <!-- ═══════════════ FUNNEL OVERLAY ═══════════════ -->
+  <div class="funnel-overlay" id="funnel">
+    <div class="funnel-header">
+      <div class="funnel-progress">
+        <div class="funnel-dot active" id="fdot-0"></div>
+        <div class="funnel-dot" id="fdot-1"></div>
+        <div class="funnel-dot" id="fdot-2"></div>
+        <div class="funnel-dot" id="fdot-3"></div>
+        <div class="funnel-dot" id="fdot-4"></div>
+      </div>
+      <button class="funnel-close" onclick="closeFunnel()">&times;</button>
+    </div>
+    <div class="funnel-body">
+
+      <!-- Q1: What's the occasion? -->
+      <div class="funnel-step active" id="step-0">
+        <h2>What's the occasion?</h2>
+        <p class="funnel-sub">We tailor every rental to fit the moment.</p>
+        <div class="funnel-options" data-step="0">
+          <div class="funnel-opt" onclick="selectOpt(this, 0)">
+            <div class="funnel-opt-icon">&#127881;</div>
+            <div class="funnel-opt-text"><h4>Celebration</h4><p>Birthday, anniversary, milestone</p></div>
+          </div>
+          <div class="funnel-opt" onclick="selectOpt(this, 0)">
+            <div class="funnel-opt-icon">&#128248;</div>
+            <div class="funnel-opt-text"><h4>Content & Photos</h4><p>Social media, photoshoot, video</p></div>
+          </div>
+          <div class="funnel-opt" onclick="selectOpt(this, 0)">
+            <div class="funnel-opt-icon">&#128640;</div>
+            <div class="funnel-opt-text"><h4>Just Want to Drive</h4><p>No occasion needed — bucket list</p></div>
+          </div>
+          <div class="funnel-opt" onclick="selectOpt(this, 0)">
+            <div class="funnel-opt-icon">&#127873;</div>
+            <div class="funnel-opt-text"><h4>Gift for Someone</h4><p>Surprise experience for someone special</p></div>
+          </div>
+        </div>
+        <button class="funnel-next" id="next-0" disabled onclick="nextStep(1)">Continue</button>
+      </div>
+
+      <!-- Q2: How long? -->
+      <div class="funnel-step" id="step-1">
+        <h2>How long do you want it?</h2>
+        <p class="funnel-sub">Choose your ideal rental window. You can always extend later.</p>
+        <div class="funnel-options" data-step="1">
+          <div class="funnel-opt" onclick="selectOpt(this, 1)">
+            <div class="funnel-opt-icon">&#9201;</div>
+            <div class="funnel-opt-text"><h4>4 Hours</h4><p>Perfect for a cruise or quick shoot</p></div>
+          </div>
+          <div class="funnel-opt" onclick="selectOpt(this, 1)">
+            <div class="funnel-opt-icon">&#9728;&#65039;</div>
+            <div class="funnel-opt-text"><h4>Full Day</h4><p>Sun up to sun down — make it count</p></div>
+          </div>
+          <div class="funnel-opt" onclick="selectOpt(this, 1)">
+            <div class="funnel-opt-icon">&#128197;</div>
+            <div class="funnel-opt-text"><h4>Multi-Day</h4><p>Weekend trip or extended experience</p></div>
+          </div>
+        </div>
+        <button class="funnel-next" id="next-1" disabled onclick="nextStep(2)">Continue</button>
+      </div>
+
+      <!-- Q3: When? -->
+      <div class="funnel-step" id="step-2">
+        <h2>When are you thinking?</h2>
+        <p class="funnel-sub">Helps us check availability for you.</p>
+        <div class="funnel-options" data-step="2">
+          <div class="funnel-opt" onclick="selectOpt(this, 2)">
+            <div class="funnel-opt-icon">&#128293;</div>
+            <div class="funnel-opt-text"><h4>This Week</h4><p>I'm ready now</p></div>
+          </div>
+          <div class="funnel-opt" onclick="selectOpt(this, 2)">
+            <div class="funnel-opt-icon">&#128198;</div>
+            <div class="funnel-opt-text"><h4>Next 2 Weeks</h4><p>Planning ahead</p></div>
+          </div>
+          <div class="funnel-opt" onclick="selectOpt(this, 2)">
+            <div class="funnel-opt-icon">&#128467;&#65039;</div>
+            <div class="funnel-opt-text"><h4>Next Month+</h4><p>Future event or trip</p></div>
+          </div>
+          <div class="funnel-opt" onclick="selectOpt(this, 2)">
+            <div class="funnel-opt-icon">&#129300;</div>
+            <div class="funnel-opt-text"><h4>Just Exploring</h4><p>Want pricing & info first</p></div>
+          </div>
+        </div>
+        <button class="funnel-next" id="next-2" disabled onclick="nextStep(3)">Continue</button>
+      </div>
+
+      <!-- Q4: Experience level -->
+      <div class="funnel-step" id="step-3">
+        <h2>Driven a supercar before?</h2>
+        <p class="funnel-sub">No wrong answer — we adjust the experience either way.</p>
+        <div class="funnel-options" data-step="3">
+          <div class="funnel-opt" onclick="selectOpt(this, 3)">
+            <div class="funnel-opt-icon">&#127942;</div>
+            <div class="funnel-opt-text"><h4>Yes, I'm experienced</h4><p>I've driven exotics before</p></div>
+          </div>
+          <div class="funnel-opt" onclick="selectOpt(this, 3)">
+            <div class="funnel-opt-icon">&#10024;</div>
+            <div class="funnel-opt-text"><h4>First time</h4><p>This would be my first supercar</p></div>
+          </div>
+        </div>
+        <button class="funnel-next" id="next-3" disabled onclick="nextStep(4)">See My Options</button>
+      </div>
+
+      <!-- Opt-in form -->
+      <div class="funnel-step" id="step-4">
+        <h2>You're in.</h2>
+        <p class="funnel-sub">Drop your info and we'll reach out with availability and pricing for your custom experience.</p>
+        <div class="optin-form">
+          <input class="optin-field" type="text" id="opt-name" placeholder="Your name" required>
+          <input class="optin-field" type="tel" id="opt-phone" placeholder="Phone number" required>
+          <input class="optin-field" type="email" id="opt-email" placeholder="Email (optional)">
+          <button class="funnel-next" onclick="submitLead()" id="submit-btn">Reserve My Experience</button>
+        </div>
+      </div>
+
+      <!-- Success -->
+      <div class="funnel-step success-step" id="step-5">
+        <div class="success-icon">&#9733;</div>
+        <h2>You're locked in.</h2>
+        <p class="funnel-sub">We'll be in touch within a few hours with availability and pricing tailored to exactly what you told us. Get ready.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    var answers = {};
+
+    function openFunnel() {
+      document.getElementById('funnel').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeFunnel() {
+      document.getElementById('funnel').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function selectOpt(el, step) {
+      var opts = el.parentElement.querySelectorAll('.funnel-opt');
+      opts.forEach(function(o) { o.classList.remove('selected'); });
+      el.classList.add('selected');
+      answers[step] = el.querySelector('h4').textContent;
+      document.getElementById('next-' + step).disabled = false;
+    }
+
+    function nextStep(n) {
+      // Hide all steps
+      document.querySelectorAll('.funnel-step').forEach(function(s) {
+        s.classList.remove('active');
+      });
+      document.getElementById('step-' + n).classList.add('active');
+
+      // Update dots
+      for (var i = 0; i <= 4; i++) {
+        var dot = document.getElementById('fdot-' + i);
+        dot.className = 'funnel-dot';
+        if (i < n) dot.classList.add('done');
+        if (i === n) dot.classList.add('active');
+      }
+    }
+
+    function submitLead() {
+      var name = document.getElementById('opt-name').value.trim();
+      var phone = document.getElementById('opt-phone').value.trim();
+      var email = document.getElementById('opt-email').value.trim();
+      var btn = document.getElementById('submit-btn');
+
+      if (!name || !phone) {
+        document.getElementById('opt-name').style.borderColor = name ? 'var(--border)' : '#ef4444';
+        document.getElementById('opt-phone').style.borderColor = phone ? 'var(--border)' : '#ef4444';
+        return;
+      }
+
+      btn.textContent = '...';
+      btn.disabled = true;
+
+      fetch('/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name,
+          phone: phone,
+          email: email,
+          answers: JSON.stringify(answers)
+        })
+      })
+      .then(function(r) { return r.json(); })
+      .then(function(d) {
+        if (d.ok) {
+          nextStep(5);
+        } else {
+          btn.textContent = 'Reserve My Experience';
+          btn.disabled = false;
+        }
+      });
+    }
+
+    // ── Page analytics ──
+    (function() {
+      var sid = null;
+      var start = Date.now();
+      fetch('/t/view', { method: 'POST' })
+        .then(function(r) { return r.json(); })
+        .then(function(d) { sid = d.sid; });
+
+      setInterval(function() {
+        if (sid) {
+          var t = Math.round((Date.now() - start) / 1000);
+          fetch('/t/ping', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ sid: sid, t: t })
+          });
+        }
+      }, 5000);
+
+      function ping() {
+        if (!sid) return;
+        var t = Math.round((Date.now() - start) / 1000);
+        navigator.sendBeacon('/t/ping', JSON.stringify({ sid: sid, t: t }));
+      }
+      document.addEventListener('visibilitychange', function() {
+        if (document.visibilityState === 'hidden') ping();
+      });
+      window.addEventListener('beforeunload', ping);
+    })();
+  </script>
+</body>
+</html>
